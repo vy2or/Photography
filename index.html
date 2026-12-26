@@ -6,7 +6,10 @@
 <meta name="theme-color" content="#0d0e10">
   <link rel="icon" href="website-logo.png" type="image/png">
 <title>Danil — Photographer</title>
-<meta name="description" content="Photography and links by Danil.">
+<meta name="description" content="Photographs from the streets, the coast and everything in between, by Danil. Based in Asturias.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Danil — Photographer">
+<meta property="og:description" content="Photographs from the streets, the coast and everything in between. Based in Asturias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -54,7 +57,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .gallery-link:hover svg{transform:translateX(8px)}
 
   /* CONTACT */
-  .links ul{list-style:none;margin-top:48px;border-top:1px solid var(--line)}
+  .links ul{list-style:none;padding:0;margin-top:48px;border-top:1px solid var(--line)}
   .links li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,color .2s}
   .links li a:hover{padding-left:16px;color:var(--accent)}
   .links .name{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.1}
@@ -68,7 +71,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <header class="hero">
   <!-- HERO PHOTO: change the file name on this line to use a different photograph -->
-  <img class="hero-bg" src="photography/photos/Ocean - Sony a 7 R iii (1 of 1).jpg" alt="" fetchpriority="high">
+  <img class="hero-bg" src="photography/web/ocean-large.webp" width="2400" height="1350" alt="" fetchpriority="high">
   <nav>
     <a class="mark" href="#">Danil</a>
     <div><a href="#photography">Work</a><a href="photography/">Gallery</a><a href="#links">Contact</a></div>
@@ -91,16 +94,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </div>
 
     <!--
-      PREVIEW PHOTOS: paste one line per photo inside the div below.
-      Use the same file names as in the gallery, with "photography/" in front:
+      PREVIEW PHOTOS: about 4 to 6 photos looks best.
+      To show a different gallery photo, copy its <a> block from photography/index.html,
+      then put "photography/" in front of the image address and link to its name:
+      <a class="soft" href="photography/#photo-name"><img src="photography/web/photo-name-small.webp" ...></a>
+      A single line like this also works, and opens the gallery when clicked:
       <img src="photography/photos/my-photo.jpg">
-      Clicking a photo opens the gallery. About 4 to 6 photos looks best.
     -->
     <div class="preview">
-      <img src="photography/photos/Ocean - Sony a 7 R iii (1 of 1).jpg">
-      <img src="photography/photos/Sing -peligro- - Sony a 7 R iii (1 of 1).jpg">
-      <img src="photography/photos/Old house framed in grass (new version) - Sony a 7 R iii (1 of 1).jpg">
-      <img src="photography/photos/Warm forest road -  Sony a 7 R iii (1 of 1).jpg">
+      <a class="soft" href="photography/#ocean"><img src="photography/web/ocean-small.webp" width="1000" height="562" loading="lazy" alt="Open blue ocean with small waves, darkening towards the bottom"></a>
+      <a class="soft" href="photography/#peligro"><img src="photography/web/peligro-small.webp" width="1000" height="1229" loading="lazy" alt="Yellow Spanish warning sign reading &quot;Peligro&quot; on an ivy-covered wall"></a>
+      <a class="soft" href="photography/#old-house-framed-in-grass"><img src="photography/web/old-house-framed-in-grass-small.webp" width="1000" height="1398" loading="lazy" alt="White country house with a tiled roof seen through tall grass"></a>
+      <a class="soft" href="photography/#warm-forest-road"><img src="photography/web/warm-forest-road-small.webp" width="1000" height="1356" loading="lazy" alt="Gravel track curving through a sunlit forest"></a>
     </div>
 
     <a class="gallery-link" href="photography/">
@@ -146,15 +151,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     img.alt = file.replace(/\.[^.]+$/, '').replace(/\s*-\s*Sony.*$/i, '').trim();
   }
 
-  // Preview photos: wrap each <img> in a link to the gallery.
+  // Preview photos pasted as a plain <img> get a link to the gallery.
   document.querySelectorAll('.preview > img').forEach(img => {
-    img.decoding = 'async';
     altFrom(img);
     const link = document.createElement('a');
     link.href = 'photography/';
     link.className = 'soft';
     img.replaceWith(link);
     link.appendChild(img);
+  });
+  document.querySelectorAll('.preview > a').forEach(link => {
+    const img = link.querySelector('img');
+    img.decoding = 'async';
     reveal(link, img);
   });
 </script>
