@@ -1,0 +1,25 @@
+/* Shared by the home page and the gallery.
+   The three kinds of light set the colours. Change them here and both pages follow. */
+[data-light=day]   {--bg:#ffffff;--ink:#04293d;--mute:#4d6675}
+[data-light=golden]{--bg:#f3bd5b;--ink:#331a04;--mute:#5f3c12}
+[data-light=night] {--bg:#061622;--ink:#e3f1fb;--mute:#8fabbd}
+[data-light]{background:var(--bg);color:var(--ink)}
+
+:root{--edge:clamp(16px,4vw,56px);--gap:clamp(8px,.9vw,14px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.9}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--edge)}
+.top img{width:48px;height:48px;mix-blend-mode:multiply}
+.top nav{display:flex;gap:clamp(18px,3vw,40px)}
+.top nav a{padding:10px 0;font-weight:600;text-decoration:none}
+.top a:hover{text-decoration:underline}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding:22px var(--edge);font-size:.95rem;color:var(--mute)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
