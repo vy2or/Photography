@@ -3,157 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="website-logo.png" type="image/png">
 <title>Danil — Photographer</title>
-<meta name="description" content="Photographs from the streets, the coast and everything in between, by Danil. Based in Asturias.">
+<meta name="description" content="Photographs from the streets, the coast and everything in between. Based in Asturias.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Danil — Photographer">
 <meta property="og:description" content="Photographs from the streets, the coast and everything in between. Based in Asturias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* OPENING: the name, then one photo for each kind of light */
-  .hero{display:flex;flex-direction:column;min-height:100svh}
-  .name{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 40px;padding:clamp(4px,1vw,16px) var(--edge) clamp(18px,2.4vw,32px)}
-  h1{font-size:clamp(6rem,16vw,14.5rem);margin-left:-.055em;line-height:.8;padding-top:.08em}
-  .name p{max-width:30ch;text-wrap:balance;font-size:clamp(1.1rem,1.55vw,1.4rem);line-height:1.35}
-  .lights{flex:1;display:flex;min-height:420px}
-  .lights a{flex:1;display:flex;flex-direction:column;text-decoration:none;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
-  .lights span{flex:1;position:relative;overflow:hidden}
-  .lights img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .lights b{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,2vw,28px) 13px;font-size:clamp(1.15rem,1.7vw,1.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.2}
-  .lights a:first-child b{padding-left:var(--edge)}
-  .lights a:focus-visible{outline-offset:-6px}
-  svg{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.2}
-  @media (hover:hover){.lights a:hover{flex-grow:1.45}}
-
-  /* ONE SECTION FOR EACH KIND OF LIGHT */
-  .light{padding:clamp(56px,8vw,120px) var(--edge)}
-  .light h2,.feature h2,.contact h2{font-size:clamp(3.4rem,9vw,8.5rem);margin-left:-.04em}
-  .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 40px;margin-bottom:clamp(24px,3.5vw,48px)}
-  .more{display:inline-flex;align-items:center;gap:.6em;padding:10px 0;font-size:1.15rem;font-weight:600}
-  .more svg{transition:transform .3s}
-  .more:hover svg{transform:translateX(5px)}
-
-  /* Photos side by side at the same height, whatever their shape (--r is width / height) */
-  .row{display:flex;gap:var(--gap)}
-  .row a{flex:var(--r) 1 0;text-decoration:none}
-  .row img,.feature>a img{width:100%;height:auto}
-  .cap{display:block;padding-top:10px;font-size:1rem;line-height:1.3;color:var(--mute)}
-  .row a:hover .cap,.feature>a:hover .cap{color:var(--ink);text-decoration:underline}
-
-  /* Golden hour: one large photo running off the left edge */
-  .feature{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:0 clamp(24px,5vw,80px);padding:0 var(--edge) 0 0}
-  .feature>a{display:block;position:relative;text-decoration:none}
-  .feature>a img{height:100%;object-fit:cover}
-  .feature>a .cap{position:absolute;left:var(--edge);bottom:18px;color:#fff}
-  .feature>a:hover .cap{color:#fff}
-  .feature>div{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(56px,8vw,120px) 0}
-
-  /* CONTACT, over the ocean */
-  .contact{position:relative;padding:clamp(72px,11vw,170px) var(--edge) clamp(56px,7vw,100px);color:#fff;overflow:hidden}
-  .contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .contact::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(6,22,34,.34)}
-  .contact>div{position:relative;z-index:2}
-  .contact ul{display:flex;flex-wrap:wrap;gap:28px clamp(40px,8vw,130px);padding:0;margin-top:clamp(40px,6vw,88px);list-style:none}
-  .contact li a{display:block;padding:4px 0;font-size:clamp(1.4rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.02em}
-  .contact a:hover{text-decoration-thickness:3px}
-
-  @media (max-width:720px){
-    .lights{flex-direction:column;min-height:0}
-    .lights a{flex:1 0 auto}
-    .lights span{flex:1 0 21svh}
-    .lights b{padding:12px var(--edge) 9px}
-    .row{flex-wrap:wrap;row-gap:18px}
-    .row a:first-child{flex-basis:100%}
-    .feature .row a:first-child{flex-basis:0}
-    .feature{display:flex;flex-direction:column;padding:0}
-    .feature>div{gap:32px;padding:40px var(--edge) 56px}
+  /* On a computer the photos run sideways, each at its own size and height. */
+  .text{max-width:17rem}
+  .text a{display:block;padding:5px 0}
+  @media (min-width:721px){
+    body{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+    .strip{--room:calc(100vh - 128px);--room:calc(100svh - 128px);flex:1;min-height:0;display:flex;gap:clamp(28px,4.6vw,84px);padding:4px var(--side) 18px;overflow:auto hidden;scrollbar-width:none;cursor:grab}
+    .strip::-webkit-scrollbar{display:none}
+    .strip.dragging,.strip.dragging .photo{cursor:grabbing}
+    .strip>*{flex:none}
+    .photo{align-self:var(--at)}
+    .photo img{height:calc(var(--room)*var(--h));width:auto}
+    .text{align-self:flex-end;width:15rem}
+    .text.last{align-self:center;width:auto;max-width:none;white-space:nowrap;padding-right:clamp(40px,12vw,220px)}
   }
+  /* On a phone they run down the page. */
+  @media (max-width:720px){
+    .text{padding:10vh var(--side) 28px}
+    .text.last{padding:4vh var(--side) 12vh}
+    .photo{display:block;margin-bottom:44px}
+    .photo img{width:100%;height:auto}
+    .photo span{padding-left:var(--side)}
+    .photo:nth-of-type(3n+2){width:62%;margin-left:auto;margin-right:var(--side)}
+    .photo:nth-of-type(3n){width:78%;margin-left:var(--side)}
+    .photo:nth-of-type(3n+2) span,.photo:nth-of-type(3n) span{padding-left:0}
+  }
+  /* The first photos ease in when the page opens. */
+  .text,.photo{animation:arrive 1.1s var(--ease) backwards}
+  .photo:nth-of-type(1){animation-delay:.08s}
+  .photo:nth-of-type(n+2){animation-delay:.18s}
+  @keyframes arrive{from{opacity:0;transform:translateX(48px)}}
+  @media (max-width:720px){@keyframes arrive{from{opacity:0;transform:translateY(28px)}}}
 </style>
 </head>
-<body data-light="night">
+<body>
 
-<header class="hero" data-light="day">
-  <div class="top">
-    <a href="./" aria-label="Danil, home"><img src="website-logo.png" width="48" height="48" alt=""></a>
-    <nav><a href="photography/">Gallery</a><a href="#contact">Contact</a></nav>
-  </div>
-  <div class="name">
-    <h1>Danil</h1>
-    <p>Photographs from the streets, the coast and everything in between. Based in Asturias.</p>
-  </div>
-  <!-- OPENING PHOTOS: change the file names below to use different photographs -->
-  <div class="lights">
-    <a href="#day" data-light="day"><span><img src="photography/web/mirror-and-sky-large.webp" alt="Round traffic mirror with a red hood against blue sky and low clouds" style="object-position:50% 38%" fetchpriority="high"></span><b>Day <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></b></a>
-    <a href="#golden" data-light="golden"><span><img src="photography/web/tree-at-sunrise-large.webp" alt="Trees in a field with the low sun flaring behind them" style="object-position:50% 52%"></span><b>Golden hour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></b></a>
-    <a href="#night" data-light="night"><span><img src="photography/web/foggy-blue-street-large.webp" alt="Single street lamp glowing over an empty street in blue fog" style="object-position:70% 16%"></span><b>Night <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></b></a>
-  </div>
+<header class="top">
+  <h1><a href="./">Danil</a></h1>
+  <nav><a href="photography/">Gallery</a><a href="https://www.instagram.com/danil.arw/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:vy2or.v@gmail.com">Email</a></nav>
 </header>
 
-<main>
-  <!--
-    PHOTOS ON THIS PAGE: to show a different one, change its name in the four places
-    it appears (link, image address, description and caption). --r is the photo's
-    width divided by its height, which keeps photos in a row the same height.
-  -->
-  <section class="light" id="day" data-light="day">
-    <div class="head">
-      <h2>Day</h2>
-      <a class="more" href="photography/#day">All day photos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+<!--
+  PHOTOS ON THIS PAGE, in order. To add one, copy a whole <a class="photo"> line and
+  change its names. --h is how tall it is (1 is the full height), --at is where it
+  sits: start (top), center or end (bottom). The page turns dark from the photo
+  marked data-night onwards.
+-->
+<main class="strip photos">
+    <p class="text">Photographs from the streets, the coast and everything in between. Based in Asturias.</p>
+    <a class="photo" id="ocean" href="photography/web/ocean-large.webp" data-title="Ocean" style="--h:0.74;--at:end"><img src="photography/web/ocean-large.webp" width="1000" height="562" style="--c:#206c95" fetchpriority="high" alt="Open blue ocean with small waves, darkening towards the bottom"><span>Ocean</span></a>
+    <a class="photo" id="mirror-and-sky" href="photography/web/mirror-and-sky-large.webp" data-title="Mirror and sky" style="--h:0.56;--at:start"><img src="photography/web/mirror-and-sky-small.webp" width="1000" height="1499" style="--c:#56889d" alt="Round traffic mirror with a red hood against blue sky and low clouds"><span>Mirror and sky</span></a>
+    <a class="photo" id="old-car-from-the-side" href="photography/web/old-car-from-the-side-large.webp" data-title="Old car from the side" style="--h:0.5;--at:end"><img src="photography/web/old-car-from-the-side-large.webp" width="1000" height="656" style="--c:#6c6559" alt="White vintage hatchback parked beside a stone wall and hedge"><span>Old car from the side</span></a>
+    <a class="photo" id="spikelet-in-the-wind" href="photography/web/spikelet-in-the-wind-large.webp" data-title="Spikelet in the wind" style="--h:0.86;--at:center"><img src="photography/web/spikelet-in-the-wind-small.webp" width="1000" height="1333" style="--c:#62a7c5" alt="Feathery grass spikelet leaning in the wind against a blue sky"><span>Spikelet in the wind</span></a>
+    <a class="photo" id="flowers-between-signs" href="photography/web/flowers-between-signs-large.webp" data-title="Flowers between signs" style="--h:0.4;--at:start"><img src="photography/web/flowers-between-signs-small.webp" width="1000" height="1291" style="--c:#543d34" loading="lazy" alt="Pink flower seen through the gap between two blurred road signs"><span>Flowers between signs</span></a>
+    <a class="photo" id="a-road-in-oviedo" href="photography/web/a-road-in-oviedo-large.webp" data-title="A road in Oviedo" style="--h:0.94;--at:end"><img src="photography/web/a-road-in-oviedo-small.webp" width="1000" height="1499" style="--c:#6e6c6e" loading="lazy" alt="Straight city road in Oviedo between tall apartment buildings and parked cars"><span>A road in Oviedo</span></a>
+    <a class="photo" id="old-mercedes-taillight" href="photography/web/old-mercedes-taillight-large.webp" data-title="Old Mercedes taillight" style="--h:0.48;--at:end"><img src="photography/web/old-mercedes-taillight-small.webp" width="1000" height="1300" style="--c:#b59591" loading="lazy" alt="Red taillight of a silver Mercedes C 180"><span>Old Mercedes taillight</span></a>
+    <a class="photo" id="landscape-at-sunset" href="photography/web/landscape-at-sunset-large.webp" data-title="Landscape at sunset" style="--h:0.94;--at:center"><img src="photography/web/landscape-at-sunset-small.webp" width="1000" height="1333" style="--c:#7c7a65" loading="lazy" alt="Green valley and distant mountains under golden sunset clouds"><span>Landscape at sunset</span></a>
+    <a class="photo" id="old-house-framed-in-grass" href="photography/web/old-house-framed-in-grass-large.webp" data-title="Old house framed in grass" style="--h:0.52;--at:start"><img src="photography/web/old-house-framed-in-grass-small.webp" width="1000" height="1398" style="--c:#9d9675" loading="lazy" alt="White country house with a tiled roof seen through tall grass"><span>Old house framed in grass</span></a>
+    <a class="photo" id="sunset-over-the-motorway" href="photography/web/sunset-over-the-motorway-large.webp" data-title="Sunset over the motorway" style="--h:0.7;--at:end"><img src="photography/web/sunset-over-the-motorway-small.webp" width="1000" height="1307" style="--c:#5a5450" loading="lazy" alt="Empty motorway curving into the distance at sunset"><span>Sunset over the motorway</span></a>
+    <a class="photo" id="foggy-blue-street" href="photography/web/foggy-blue-street-large.webp" data-title="Foggy blue street" style="--h:0.94;--at:center" data-night><img src="photography/web/foggy-blue-street-small.webp" width="1000" height="1405" style="--c:#182d40" loading="lazy" alt="Single street lamp glowing over an empty street in blue fog"><span>Foggy blue street</span></a>
+    <a class="photo" id="a-busy-street-in-oviedo-at-night" href="photography/web/a-busy-street-in-oviedo-at-night-large.webp" data-title="A busy street in Oviedo at night" style="--h:0.54;--at:end"><img src="photography/web/a-busy-street-in-oviedo-at-night-small.webp" width="1000" height="1352" style="--c:#372f20" loading="lazy" alt="People walking down a narrow Oviedo street lit by warm street lamps"><span>A busy street in Oviedo at night</span></a>
+    <a class="photo" id="oviedo-club-sign" href="photography/web/oviedo-club-sign-large.webp" data-title="Oviedo club sign" style="--h:0.8;--at:start"><img src="photography/web/oviedo-club-sign-small.webp" width="1000" height="1499" style="--c:#145e83" loading="lazy" alt="Blue neon sign with a crown and cross, streaked by camera movement"><span>Oviedo club sign</span></a>
+    <a class="photo" id="two-lanterns" href="photography/web/two-lanterns-large.webp" data-title="Two lanterns" style="--h:0.46;--at:end"><img src="photography/web/two-lanterns-small.webp" width="1000" height="1333" style="--c:#37230a" loading="lazy" alt="Two wall lanterns glowing yellow on a stone building at night"><span>Two lanterns</span></a>
+    <a class="photo" id="car-lights-on-a-foggy-night" href="photography/web/car-lights-on-a-foggy-night-large.webp" data-title="Car lights on a foggy night" style="--h:0.94;--at:center"><img src="photography/web/car-lights-on-a-foggy-night-small.webp" width="1000" height="1499" style="--c:#122427" loading="lazy" alt="White light trails from a car crossing a dark, foggy road"><span>Car lights on a foggy night</span></a>
+    <a class="photo" id="basketball-ring" href="photography/web/basketball-ring-large.webp" data-title="Basketball ring" style="--h:0.5;--at:start"><img src="photography/web/basketball-ring-small.webp" width="1000" height="1262" style="--c:#081416" loading="lazy" alt="Blue basketball backboard and hoop standing out from the dark"><span>Basketball ring</span></a>
+    <div class="text last">
+      <a href="photography/">See the full gallery</a>
+      <a href="https://www.instagram.com/danil.arw/" target="_blank" rel="noopener noreferrer">@danil.arw on Instagram</a>
+      <a href="mailto:vy2or.v@gmail.com">vy2or.v@gmail.com</a>
     </div>
-    <div class="row">
-      <a style="--r:1.524" href="photography/#old-car-from-the-side"><img src="photography/web/old-car-from-the-side-large.webp" width="1000" height="656" loading="lazy" alt="White vintage hatchback parked beside a stone wall and hedge"><span class="cap">Old car from the side</span></a>
-      <a style="--r:.73" href="photography/#ocean-cliffs"><img src="photography/web/ocean-cliffs-small.webp" width="1000" height="1369" loading="lazy" alt="Turquoise sea breaking on rocks, seen from a grassy cliff"><span class="cap">Ocean cliffs</span></a>
-      <a style="--r:.75" href="photography/#spikelet-in-the-wind"><img src="photography/web/spikelet-in-the-wind-small.webp" width="1000" height="1333" loading="lazy" alt="Feathery grass spikelet leaning in the wind against a blue sky"><span class="cap">Spikelet in the wind</span></a>
-    </div>
-  </section>
-
-  <section class="feature" id="golden" data-light="golden">
-    <a href="photography/#landscape-at-sunset"><img src="photography/web/landscape-at-sunset-large.webp" width="1000" height="1333" loading="lazy" alt="Green valley and distant mountains under golden sunset clouds"><span class="cap">Landscape at sunset</span></a>
-    <div>
-      <div>
-        <h2>Golden hour</h2>
-        <a class="more" style="margin-top:20px" href="photography/#golden">All golden hour photos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="row">
-        <a style="--r:.737" href="photography/#warm-forest-road"><img src="photography/web/warm-forest-road-small.webp" width="1000" height="1356" loading="lazy" alt="Gravel track curving through a sunlit forest"><span class="cap">Warm forest road</span></a>
-        <a style="--r:.715" href="photography/#old-house-framed-in-grass"><img src="photography/web/old-house-framed-in-grass-small.webp" width="1000" height="1398" loading="lazy" alt="White country house with a tiled roof seen through tall grass"><span class="cap">Old house framed in grass</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="light" id="night" data-light="night">
-    <div class="head">
-      <h2>Night</h2>
-      <a class="more" href="photography/#night">All night photos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="row">
-      <a style="--r:.74" href="photography/#a-busy-street-in-oviedo-at-night"><img src="photography/web/a-busy-street-in-oviedo-at-night-small.webp" width="1000" height="1352" loading="lazy" alt="People walking down a narrow Oviedo street lit by warm street lamps"><span class="cap">A busy street in Oviedo at night</span></a>
-      <a style="--r:.667" href="photography/#oviedo-club-sign"><img src="photography/web/oviedo-club-sign-small.webp" width="1000" height="1499" loading="lazy" alt="Blue neon sign with a crown and cross, streaked by camera movement"><span class="cap">Oviedo club sign</span></a>
-      <a style="--r:.75" href="photography/#two-lanterns"><img src="photography/web/two-lanterns-small.webp" width="1000" height="1333" loading="lazy" alt="Two wall lanterns glowing yellow on a stone building at night"><span class="cap">Two lanterns</span></a>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <img src="photography/web/ocean-large.webp" width="2400" height="1350" loading="lazy" alt="">
-    <div>
-      <h2>Find me online</h2>
-      <ul>
-        <li>Instagram<a href="https://www.instagram.com/danil.arw/" target="_blank" rel="noopener noreferrer">@danil.arw</a></li>
-        <li>Email<a href="mailto:vy2or.v@gmail.com">vy2or.v@gmail.com</a></li>
-      </ul>
-    </div>
-  </section>
 </main>
 
-<footer>
-  <span>© 2026 Danil</span>
-  <span>All photographs are my own.</span>
-</footer>
-
+<script src="site.js"></script>
 </body>
 </html>
