@@ -3,167 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="../website-logo.png" type="image/png">
 <title>Gallery — Danil</title>
+<meta name="description" content="The full photo gallery by Danil: streets, coast and countryside in Asturias.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery — Danil">
+<meta property="og:description" content="The full photo gallery by Danil: streets, coast and countryside in Asturias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
 <style>
-:root{--bg:#0d0e10;--surface:#15171a;--text:#e8eaee;--mute:#8f949c;--line:rgba(232,234,238,.14);--accent:#8fb0f0;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.soft{border-radius:16px;background:var(--surface)}
-
-  header{padding:28px clamp(20px,5vw,64px) clamp(40px,6vw,72px)}
-  header .top{display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
-  header a{text-decoration:none;color:rgba(232,234,238,.8);transition:color .2s}
-  header a:hover{color:#fff}
-  header .top span{color:var(--mute)}
-  header h1{font-family:var(--serif);font-weight:400;font-size:clamp(4rem,14vw,11rem);letter-spacing:-.03em;line-height:.85;margin-top:clamp(40px,7vw,88px)}
-  main{padding:0 clamp(20px,5vw,64px) 96px}
-
-  /* GALLERY: columns layout. Each photo keeps its own shape, so any size or
-     orientation fits and adding or removing photos never breaks anything. */
-  .gallery{columns:3 280px;column-gap:14px}
-  .gallery img{display:block;width:100%;height:auto;margin:0 0 14px;break-inside:avoid;background:var(--surface);border-radius:16px;cursor:zoom-in;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .25s}
-  .gallery img:hover{filter:brightness(.85)}
-  .gallery img:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-  .gallery img.reveal{opacity:0;transform:translateY(40px) scale(.97)}
-  .gallery img.reveal.in{opacity:1;transform:none}
-
-  dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;margin:auto;overflow:visible}
-  dialog::backdrop{background:rgba(6,7,8,.95)}
-  dialog img{border-radius:16px;display:block;max-width:92vw;max-height:90vh;width:auto;height:auto}
-  .ctl{position:fixed;background:rgba(232,234,238,.1);color:var(--text);border:1px solid rgba(232,234,238,.25);border-radius:999px;font:500 .9rem var(--sans);cursor:pointer;backdrop-filter:blur(8px);transition:background .2s}
-  .ctl:hover{background:rgba(232,234,238,.22)}
-  .close{top:16px;right:16px;padding:9px 18px}
-  .prev,.next{top:50%;width:46px;height:46px;font-size:1.5rem;line-height:1;transform:translateY(-50%)}
-  .prev{left:16px}.next{right:16px}
-  footer{padding:28px clamp(20px,5vw,64px);color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
-  @media (prefers-reduced-motion:reduce){.gallery img{transition:none}}
+  /* Every photo at the same height, laid out like prints on a table. */
+  .photos{display:flex;flex-wrap:wrap;gap:clamp(20px,2.6vw,44px);padding:clamp(20px,4vh,48px) var(--side) 18vh}
+  .photo img{height:clamp(220px,23vw,400px);width:auto;max-width:100%}
+  @media (max-width:720px){
+    .photos{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;align-items:center;gap:12px}
+    .photo.wide{grid-column:span 2}
+    .photo img{width:100%;height:auto}
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="top"><a href="../">Back to home</a><span id="count"></span></div>
-  <h1>Gallery</h1>
+<header class="top">
+  <a href="../">Danil</a>
+  <nav><a href="./" aria-current="page">Gallery</a><a href="https://www.instagram.com/danil.arw/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:vy2or.v@gmail.com">Email</a></nav>
 </header>
 
-<main>
-  <!--
-    ADD A PHOTO: paste one line per photo inside the gallery div below:
-    <img src="photos/my-photo.jpg">
-    Put the image files in the "photos" folder next to this page.
-    The page adds the rest (alt text, click to enlarge, animation) by itself.
-  -->
-  <div class="gallery">
-    <img src="photos/Peakj mirror photo - Sony a 7 R iii-1.jpg">
-    <img src="photos/A busy street in Oviedo at night - Sony a 7 R iii-1.jpg">
-    <img src="photos/A lantern during golden hour -  Sony a 7 R iii-1.jpg">
-    <img src="photos/A road in Oviedo  - Sony a 7 R iii-1.jpg">
-    <img src="photos/A sign in golden hour  - Sony a 7 R iii-1.jpg">
-    <img src="photos/A trailer next to a street lamp  - Sony a 7 R iii-1.jpg">
-    <img src="photos/Basketball ring - Sony a 7 R iii-1.jpg">
-    <img src="photos/Beach in Asturias 2 - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Beautiful shot of a tree at a sunrise  - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Car lights at a foggy night - Sony a 7 R iii-1.jpg">
-    <img src="photos/Cars tailights - old car- Sony a 7 R iii-1.jpg">
-    <img src="photos/Flowers between signs - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Foggy blue light street - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/HUCA bukldings  - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Insanely good landscape shot (ig)  - Sony a 7 R iii-1.jpg">
-    <img src="photos/Mercedes logo- Sony a 7 R iii-1.jpg">
-    <img src="photos/Metalic chain on the wood - Sony a 7 R iii-1.jpg">
-    <img src="photos/Mirror 4 -  Sony a 7 R iii-1.jpg">
-    <img src="photos/Mountain with sun beams to it - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Ocean cliffs- Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Ocean cliffyss - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Old car from the side - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Old house framed in grass (new version) - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Old mercedes taillight - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Oviedo club sign - Sony a 7 R iii-1.jpg">
-    <img src="photos/Pinecone minimalistic  - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Road with fences on the sides - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Sing -peligro- - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Spiekelet in a windy weather up into the sky  - Sony a 7 R iii-1.jpg">
-    <img src="photos/Spikelet on a becnh -  Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Sunset at  autoban - Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Two cars at sariego bridge_Long exposure - Sony a 7 R iii-1.jpg">
-    <img src="photos/Two lanterns  - Sony a 7 R iii-1.jpg">
-    <img src="photos/Warm forest road -  Sony a 7 R iii (1 of 1).jpg">
-    <img src="photos/Warm tree shot in oviedo - Sony a 7 R iii-1.jpg">
-    <img src="photos/wheat thingys  - Sony a 7 R iii-1.jpg">
-  </div>
+<!--
+  ADD A PHOTO: paste one line where you want it in the list below:
+  <img src="photos/my-photo.jpg">
+  Put the image files in the "photos" folder next to this page.
+  The page adds the rest (title, size, click to open) by itself.
+  Export new photos at about 2400 px on the long edge, so the page stays fast.
+
+  The photos below use small copies from the "web" folder: "-small" here, "-large"
+  when opened. data-title is the photo's name. The page turns dark from the photo
+  marked data-night onwards.
+-->
+<main class="photos">
+  <a class="photo" id="mirror-and-sky" href="web/mirror-and-sky-large.webp" data-title="Mirror and sky"><img src="web/mirror-and-sky-small.webp" width="1000" height="1499" style="--c:#56889d" alt="Round traffic mirror with a red hood against blue sky and low clouds"></a>
+  <a class="photo" id="ocean-cliffs" href="web/ocean-cliffs-large.webp" data-title="Ocean cliffs"><img src="web/ocean-cliffs-small.webp" width="1000" height="1369" style="--c:#3d716d" alt="Turquoise sea breaking on rocks, seen from a grassy cliff"></a>
+  <a class="photo wide" id="old-car-from-the-side" href="web/old-car-from-the-side-large.webp" data-title="Old car from the side"><img src="web/old-car-from-the-side-small.webp" width="1000" height="656" style="--c:#6c6559" alt="White vintage hatchback parked beside a stone wall and hedge"></a>
+  <a class="photo" id="a-road-in-oviedo" href="web/a-road-in-oviedo-large.webp" data-title="A road in Oviedo"><img src="web/a-road-in-oviedo-small.webp" width="1000" height="1499" style="--c:#6e6c6e" alt="Straight city road in Oviedo between tall apartment buildings and parked cars"></a>
+  <a class="photo" id="spikelet-in-the-wind" href="web/spikelet-in-the-wind-large.webp" data-title="Spikelet in the wind"><img src="web/spikelet-in-the-wind-small.webp" width="1000" height="1333" style="--c:#62a7c5" alt="Feathery grass spikelet leaning in the wind against a blue sky"></a>
+  <a class="photo" id="old-mercedes-taillight" href="web/old-mercedes-taillight-large.webp" data-title="Old Mercedes taillight"><img src="web/old-mercedes-taillight-small.webp" width="1000" height="1300" style="--c:#b59591" alt="Red taillight of a silver Mercedes C 180"></a>
+  <a class="photo" id="beach-in-asturias" href="web/beach-in-asturias-large.webp" data-title="Beach in Asturias"><img src="web/beach-in-asturias-small.webp" width="1000" height="1451" style="--c:#6d8482" alt="Turquoise water reaching a sandy beach with mountains behind"></a>
+  <a class="photo" id="huca-buildings" href="web/huca-buildings-large.webp" data-title="HUCA buildings"><img src="web/huca-buildings-small.webp" width="1000" height="1195" style="--c:#758b95" alt="Modern building with striped glass panels under a grey sky"></a>
+  <a class="photo" id="flowers-between-signs" href="web/flowers-between-signs-large.webp" data-title="Flowers between signs"><img src="web/flowers-between-signs-small.webp" width="1000" height="1291" style="--c:#543d34" loading="lazy" alt="Pink flower seen through the gap between two blurred road signs"></a>
+  <a class="photo wide" id="ocean" href="web/ocean-large.webp" data-title="Ocean"><img src="web/ocean-small.webp" width="1000" height="562" style="--c:#206c95" loading="lazy" alt="Open blue ocean with small waves, darkening towards the bottom"></a>
+  <a class="photo" id="minimal-pinecone" href="web/minimal-pinecone-large.webp" data-title="Minimal pinecone"><img src="web/minimal-pinecone-small.webp" width="1000" height="1266" style="--c:#cac4c0" loading="lazy" alt="Brown pinecone on a plain white background"></a>
+  <a class="photo" id="roadside-mirror" href="web/roadside-mirror-large.webp" data-title="Roadside mirror"><img src="web/roadside-mirror-small.webp" width="1000" height="1499" style="--c:#809eaf" loading="lazy" alt="Round traffic mirror with a red hood on an ivy-covered pole against a blue sky"></a>
+  <a class="photo" id="rock-pool" href="web/rock-pool-large.webp" data-title="Rock pool"><img src="web/rock-pool-small.webp" width="1000" height="1407" style="--c:#5c5644" loading="lazy" alt="Clear rock pool between boulders beside the sea"></a>
+  <a class="photo" id="old-car-taillight" href="web/old-car-taillight-large.webp" data-title="Old car taillight"><img src="web/old-car-taillight-small.webp" width="1000" height="1337" style="--c:#858482" loading="lazy" alt="Rear corner of an old white car with a red and orange taillight"></a>
+  <a class="photo" id="spikelet-on-a-bench" href="web/spikelet-on-a-bench-large.webp" data-title="Spikelet on a bench"><img src="web/spikelet-on-a-bench-small.webp" width="1000" height="1302" style="--c:#374a59" loading="lazy" alt="Thin stem of dry grass resting on dark wooden slats"></a>
+  <a class="photo" id="mercedes-logo" href="web/mercedes-logo-large.webp" data-title="Mercedes logo"><img src="web/mercedes-logo-small.webp" width="1000" height="1472" style="--c:#8d817f" loading="lazy" alt="Close-up of the Mercedes star on the back of a silver car"></a>
+  <a class="photo" id="two-cars-at-sariego-bridge-long-exposure" href="web/two-cars-at-sariego-bridge-long-exposure-large.webp" data-title="Two cars at Sariego bridge, long exposure"><img src="web/two-cars-at-sariego-bridge-long-exposure-small.webp" width="1000" height="1499" style="--c:#695e58" loading="lazy" alt="Blurred cars on a road below, framed by pink wildflowers"></a>
+  <a class="photo" id="a-lantern-during-golden-hour" href="web/a-lantern-during-golden-hour-large.webp" data-title="A lantern during golden hour"><img src="web/a-lantern-during-golden-hour-small.webp" width="1000" height="1341" style="--c:#688e98" loading="lazy" alt="Ornate street lantern against a blue sky, framed by blurred green branches"></a>
+  <a class="photo" id="a-camper-next-to-a-street-lamp" href="web/a-camper-next-to-a-street-lamp-large.webp" data-title="A camper next to a street lamp"><img src="web/a-camper-next-to-a-street-lamp-small.webp" width="1000" height="1333" style="--c:#7e8181" loading="lazy" alt="White camper van parked beside a tall three-headed street lamp"></a>
+  <a class="photo" id="road-between-fences" href="web/road-between-fences-large.webp" data-title="Road between fences"><img src="web/road-between-fences-small.webp" width="1000" height="1433" style="--c:#5f603e" loading="lazy" alt="Grassy country track with wooden fences, under a large tree"></a>
+  <a class="photo" id="landscape-at-sunset" href="web/landscape-at-sunset-large.webp" data-title="Landscape at sunset"><img src="web/landscape-at-sunset-small.webp" width="1000" height="1333" style="--c:#7c7a65" loading="lazy" alt="Green valley and distant mountains under golden sunset clouds"></a>
+  <a class="photo" id="a-sign-in-golden-hour" href="web/a-sign-in-golden-hour-large.webp" data-title="A sign in golden hour"><img src="web/a-sign-in-golden-hour-small.webp" width="1000" height="1499" style="--c:#886b4e" loading="lazy" alt="No-overtaking road sign in front of a wall with graffiti, in warm light"></a>
+  <a class="photo" id="warm-forest-road" href="web/warm-forest-road-large.webp" data-title="Warm forest road"><img src="web/warm-forest-road-small.webp" width="1000" height="1356" style="--c:#817959" loading="lazy" alt="Gravel track curving through a sunlit forest"></a>
+  <a class="photo" id="old-house-framed-in-grass" href="web/old-house-framed-in-grass-large.webp" data-title="Old house framed in grass"><img src="web/old-house-framed-in-grass-small.webp" width="1000" height="1398" style="--c:#9d9675" loading="lazy" alt="White country house with a tiled roof seen through tall grass"></a>
+  <a class="photo" id="peligro" href="web/peligro-large.webp" data-title="Peligro"><img src="web/peligro-small.webp" width="1000" height="1229" style="--c:#494a21" loading="lazy" alt="Yellow Spanish warning sign reading &quot;Peligro&quot; on an ivy-covered wall"></a>
+  <a class="photo" id="metal-chain-on-wood" href="web/metal-chain-on-wood-large.webp" data-title="Metal chain on wood"><img src="web/metal-chain-on-wood-small.webp" width="1000" height="1454" style="--c:#553f2c" loading="lazy" alt="Metal chain stretched across weathered wooden posts"></a>
+  <a class="photo" id="tree-at-sunrise" href="web/tree-at-sunrise-large.webp" data-title="Tree at sunrise"><img src="web/tree-at-sunrise-small.webp" width="1000" height="1453" style="--c:#8a7957" loading="lazy" alt="Trees in a field with the low sun flaring behind them"></a>
+  <a class="photo" id="wheat-bundles" href="web/wheat-bundles-large.webp" data-title="Wheat bundles"><img src="web/wheat-bundles-small.webp" width="1000" height="1247" style="--c:#5b4128" loading="lazy" alt="Woven wheat in a wooden crate with a car wheel behind"></a>
+  <a class="photo" id="warm-trees-in-oviedo" href="web/warm-trees-in-oviedo-large.webp" data-title="Warm trees in Oviedo"><img src="web/warm-trees-in-oviedo-small.webp" width="1000" height="1375" style="--c:#84796a" loading="lazy" alt="Low sun behind trees beside a road in Oviedo"></a>
+  <a class="photo wide" id="mountain-with-sunbeams" href="web/mountain-with-sunbeams-large.webp" data-title="Mountain with sunbeams"><img src="web/mountain-with-sunbeams-small.webp" width="1000" height="606" style="--c:#486271" loading="lazy" alt="Dark mountain ridge with soft sunbeams falling across it"></a>
+  <a class="photo" id="sunset-over-the-motorway" href="web/sunset-over-the-motorway-large.webp" data-title="Sunset over the motorway"><img src="web/sunset-over-the-motorway-small.webp" width="1000" height="1307" style="--c:#5a5450" loading="lazy" alt="Empty motorway curving into the distance at sunset"></a>
+  <a class="photo" id="foggy-blue-street" href="web/foggy-blue-street-large.webp" data-title="Foggy blue street" data-night><img src="web/foggy-blue-street-small.webp" width="1000" height="1405" style="--c:#182d40" loading="lazy" alt="Single street lamp glowing over an empty street in blue fog"></a>
+  <a class="photo" id="a-busy-street-in-oviedo-at-night" href="web/a-busy-street-in-oviedo-at-night-large.webp" data-title="A busy street in Oviedo at night"><img src="web/a-busy-street-in-oviedo-at-night-small.webp" width="1000" height="1352" style="--c:#372f20" loading="lazy" alt="People walking down a narrow Oviedo street lit by warm street lamps"></a>
+  <a class="photo" id="oviedo-club-sign" href="web/oviedo-club-sign-large.webp" data-title="Oviedo club sign"><img src="web/oviedo-club-sign-small.webp" width="1000" height="1499" style="--c:#145e83" loading="lazy" alt="Blue neon sign with a crown and cross, streaked by camera movement"></a>
+  <a class="photo" id="car-lights-on-a-foggy-night" href="web/car-lights-on-a-foggy-night-large.webp" data-title="Car lights on a foggy night"><img src="web/car-lights-on-a-foggy-night-small.webp" width="1000" height="1499" style="--c:#122427" loading="lazy" alt="White light trails from a car crossing a dark, foggy road"></a>
+  <a class="photo" id="two-lanterns" href="web/two-lanterns-large.webp" data-title="Two lanterns"><img src="web/two-lanterns-small.webp" width="1000" height="1333" style="--c:#37230a" loading="lazy" alt="Two wall lanterns glowing yellow on a stone building at night"></a>
+  <a class="photo" id="basketball-ring" href="web/basketball-ring-large.webp" data-title="Basketball ring"><img src="web/basketball-ring-small.webp" width="1000" height="1262" style="--c:#081416" loading="lazy" alt="Blue basketball backboard and hoop standing out from the dark"></a>
 </main>
 
-<footer>© 2026 Danil. All photographs are my own.</footer>
-
-<dialog id="viewer" aria-label="Photo viewer">
-  <img id="viewer-img" alt="">
-  <button class="ctl prev" type="button" aria-label="Previous photo">&#8249;</button>
-  <button class="ctl next" type="button" aria-label="Next photo">&#8250;</button>
-  <form method="dialog"><button class="ctl close">Close</button></form>
-</dialog>
-
-<script>
-  const gallery = document.querySelector('.gallery');
-  const viewer = document.getElementById('viewer');
-  const viewerImg = document.getElementById('viewer-img');
-  const photos = [...gallery.querySelectorAll('img')];
-  let current = 0;
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen = new IntersectionObserver(entries => {
-    let n = 0;
-    entries.filter(e => e.isIntersecting).forEach(e => {
-      e.target.style.transitionDelay = (n++ * 110) + 'ms';
-      e.target.classList.add('in');
-      seen.unobserve(e.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  function reveal(el, img) {
-    if (reduce) return;
-    el.classList.add('reveal');
-    const watch = () => seen.observe(el);
-    if (img.complete) watch(); else img.addEventListener('load', watch, { once: true });
-    img.addEventListener('error', () => el.classList.add('in'), { once: true });
-  }
-  function altFrom(img) {
-    if (img.alt) return;
-    const file = decodeURIComponent(img.getAttribute('src').split('/').pop());
-    img.alt = file.replace(/\.[^.]+$/, '').replace(/\s*-\s*Sony.*$/i, '').trim();
-  }
-
-  photos.forEach(img => {
-    img.decoding = 'async';
-    img.tabIndex = 0;
-    altFrom(img);
-    reveal(img, img);
-  });
-  document.getElementById('count').textContent = photos.length + ' photographs';
-
-  // Click (or Enter) opens a photo large. Arrow keys or the side buttons move between photos.
-  function show(i){
-    current = (i + photos.length) % photos.length;
-    const p = photos[current];
-    viewerImg.src = p.currentSrc || p.src;
-    viewerImg.alt = p.alt;
-    if (!viewer.open) viewer.showModal();
-  }
-  gallery.addEventListener('click', e => { if (e.target.tagName === 'IMG') show(photos.indexOf(e.target)); });
-  gallery.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'IMG') show(photos.indexOf(e.target)); });
-  viewer.querySelector('.prev').addEventListener('click', () => show(current - 1));
-  viewer.querySelector('.next').addEventListener('click', () => show(current + 1));
-  viewer.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
-  });
-  viewer.addEventListener('click', e => { if (e.target === viewer || e.target === viewerImg) viewer.close(); });
-</script>
-
+<script src="../site.js"></script>
 </body>
 </html>
